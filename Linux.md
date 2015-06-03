@@ -66,3 +66,52 @@ To give Virtuoso the permission to access the OntoWiki, we have to add the futur
 Now restart Virtuoso to let the changes take effect.
 
 	$ sudo service virtuoso-opensource-6.1 restart
+
+## ODBC
+
+In order to get ODBC running you have to adjust some parameters in the configuration. First locate `odbc.ini` (usually at `/etc/odbc.ini`).
+
+	[ODBC Data Sources]
+	VOS = Virtuoso
+
+	[VOS]
+	Driver = virtuoso-odbc
+	Description = Virtuoso Open-Source Edition
+	Address = localhost:1111
+
+Then add the driver to the `odbcinst.ini` (usually `/etc/odbcinst.ini`) file. Make sure it is available at the given path.
+
+	[virtuoso-odbc]
+	Driver = /usr/lib/virtodbc.so 
+
+## Apache2
+
+Once Virtuoso, ODBC and PHP are running we can finally configure the Apache Webserver and OntoWiki. To enable the overriding that is required for OntoWiki open `/etc/apache2/sites-enabled/000-default.conf`.
+
+	<Directory "/var/www/html">
+	Options Indexes FollowSymLinks
+	AllowOverride All 
+	</Directory>
+
+And don’t forget to activate Apache’s mod rewriting.
+
+	$ sudo a2enmod rewrite
+
+Now Restart apache.
+
+	$ sudo service apache2 restart
+
+## OntoWiki
+
+Now it's time to clone the amsl OntoWiki repository.
+
+	$ cd /var/www/html
+	$ sudo mkdir OntoWiki
+	$ sudo chown -R user:user OntoWiki
+	$ git clone https://github.com/amsl-project/OntoWiki.git amsl 
+	$ cd OntoWiki
+	$ make install
+
+OntoWiki uses a global config file `config.ini.dist` which is located in the root directory. To use it make a copy of it and name it `config.ini`. You can now enable debugging in by uncommenting `debug = true` to get exeptions in case OntoWiki runs into an error.
+
+Finally check [http://localhost/OntoWiki](http://localhost/OntoWiki) if OntoWiki is running correctly.

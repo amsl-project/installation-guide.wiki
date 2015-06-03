@@ -19,3 +19,5 @@ The following software requirements will be explained in detail in the course of
 
 * PHP/ODBC configuration
 * Database: Virtuoso Triple Store
+
+#### To continue click on one of the Pages linked on the right side.
