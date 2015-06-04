@@ -106,11 +106,11 @@ Now Restart apache.
 Now it's time to clone the amsl OntoWiki repository.
 
 	$ cd /var/www/html
-	$ sudo mkdir OntoWiki
-	$ sudo chown -R user:user OntoWiki
+	$ sudo mkdir amsl	
+	$ sudo chown -R user:user amsl
 	$ git clone https://github.com/amsl-project/OntoWiki.git amsl 
-	$ cd OntoWiki
-	$ make install
+	$ cd amsl
+	$ make deploy
 
 OntoWiki uses a global config file `config.ini.dist` which is located in the root directory. To use it make a copy of it and name it `config.ini`. You can now enable debugging in by uncommenting `debug = true` to get exeptions in case OntoWiki runs into an error.
 
