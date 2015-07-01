@@ -18,6 +18,17 @@ To run amsl you need to make sure you have the following software installed:
 The following software requirements will be explained in detail in the course of this wiki: 
 
 * PHP/ODBC configuration
-* Database: Virtuoso Triple Store
+* Database: Virtuoso Triple Store **(>= 7.2.0.1)**
 
 #### To continue click on one of the Pages linked on the right side.
+
+## Hardware recommendations 
+#### This is what we use in our productive environment:
+
+* Intel(R) Xeon(R) CPU E5-2650 @ 4x2.00GHz
+* 16 GB RAM
+* 200 GB HDD
+* Linux version 2.6.32 x64 (CentOS release 6.5 (Final))
+
+
+
