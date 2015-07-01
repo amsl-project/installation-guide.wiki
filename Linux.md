@@ -62,6 +62,11 @@ To change the configuration locate `virtuoso.ini` (usually located at `/etc/virt
 To give Virtuoso the permission to access the OntoWiki, we have to add the future OntoWiki directory to the `DirsAllowed` parameter. In the example OntoWiki is located in `/var/www/html/OntoWiki`. Make sure to also add `/tmp` for uploading issues.
 
 	DirsAllowed = ., /usr/share/virtuoso-opensource-6.1/vad/, /var/www/html/OntoWiki, /tmp
+	
+Another important option to adjust is how many memory Virtuoso is allowed to use. The two options to be adjusted are NumberOfBuffers and MaxDirtyBuffers. By default they are set very low, we recommend, as stated in the comment within the config file as well, to use between 2/3 to 3/5 of the **free** system memory. At our 16GB live environment we set this values to 
+
+	NumberOfBuffers          = 900000
+	MaxDirtyBuffers          = 700000
 
 Now restart Virtuoso to let the changes take effect.
 
