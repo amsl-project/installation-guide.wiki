@@ -22,6 +22,12 @@ The following software requirements will be explained in detail in the course of
 
 #### To continue click on one of the Pages linked on the right side.
 
+#### Docker Installation
+
+If you don't want to install amsl on your local machine permanently it might be a good idea to use the provided docker version. More information here: 
+
+https://github.com/amsl-project/ontowiki.docker/tree/master/ubuntu-nginx
+
 ## Hardware recommendations 
 #### This is what we use in our productive environment:
 
